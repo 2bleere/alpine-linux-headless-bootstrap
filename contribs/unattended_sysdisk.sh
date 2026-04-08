@@ -15,7 +15,8 @@
 MY_USER="alpine" # admin account user name
 MY_PASS="enipla" # password for that user
 MY_IFACE="wlan0" # network interface to be used; may be eth0, etc...(DHCP by default)
-MY_HOSTNAME="$(curl -s "http://test.local")"
+MY_HOSTNAME="$(curl -s --max-time 5 "http://test.local" | tr -cd 'a-zA-Z0-9-' | cut -c1-63)"
+[ -z "$MY_HOSTNAME" ] && MY_HOSTNAME="alpine-sys"
 MY_DISK="mmcblk0" # WARNING: this disk dev will be erased for good -- double-check!!
 MY_BOOT="${MY_DISK}p1" # dev partition for bootfs on related disk, usually 1st partition
 MY_ROOT="${MY_DISK}p2" # dev partition for rootfs related disk, may be 3rd if swap is present
